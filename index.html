@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Authentique Solaire – Batteries lithium à Kinshasa</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Batteries lithium LiFePO4 et systèmes tout-en-un SUNC à Kinshasa. Catalogue, calculateur de batterie et demande de devis sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+/* Mise en page v2 : barre de navigation + sous-navigation, bandeau d'accueil centré avec photos,
+   grands titres légers, boutons pilule noirs. Accent : bleu ciel (couleur de la marque). */
+:root{
+  --bg:#FFFFFF; --band:#F6F6F1; --surface:#FFFFFF; --surface-2:#EEF6FB;
+  --ink:#0B0B0B; --muted:#5E5E5E; --line:#E3E3DF;
+  --sky:#2F9FE0; --deep:#0A5B8C; --btn:#000000; --btn-ink:#FFFFFF;
+  --ok:#1F8A5B; --warn:#B9661A; --wa:#1E9E57;
+  --f:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r:16px; --photo:#F1F4F6;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B0F12; --band:#11181D; --surface:#131B21; --surface-2:#18262F;
+  --ink:#F2F4F5; --muted:#A3ADB3; --line:#26323A;
+  --sky:#5BBDF2; --deep:#A9DDFA; --btn:#FFFFFF; --btn-ink:#000000;
+  --ok:#4CC28A; --warn:#E59A4F; --wa:#35C273; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B0F12; --band:#11181D; --surface:#131B21; --surface-2:#18262F;
+  --ink:#F2F4F5; --muted:#A3ADB3; --line:#26323A;
+  --sky:#5BBDF2; --deep:#A9DDFA; --btn:#FFFFFF; --btn-ink:#000000;
+  --ok:#4CC28A; --warn:#E59A4F; --wa:#35C273; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* boutons pilule */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid transparent;border-radius:999px;padding:11px 24px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-dark{background:var(--btn);color:var(--btn-ink)}
+.btn-line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-ghost{background:var(--surface-2);color:var(--deep)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-sm{padding:6px 14px;font-size:13px}
+
+/* barre du haut */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:28px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--sky);display:grid;place-items:center;flex:none}
+.brand i::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.brand span{color:var(--sky)}
+.mainnav{display:flex;gap:26px;margin-right:auto}
+.mainnav a{text-decoration:none;font-size:16px;white-space:nowrap}
+.mainnav a:hover{text-decoration:underline;text-underline-offset:4px}
+.badge{border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.linkbtn{background:none;border:0;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 0}
+.linkbtn .n{min-width:22px;height:22px;border-radius:11px;background:var(--sky);color:#04202F;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 6px}
+
+/* sous-navigation : catégories + recherche */
+.sub{border-bottom:1px solid var(--line);background:var(--bg)}
+.sub .wrap{display:flex;align-items:center;gap:8px;padding-block:8px}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:auto;min-width:0}
+.cats::-webkit-scrollbar{display:none}
+.cat{background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap;font-size:16px}
+.cat:hover{background:var(--band)}
+.cat[aria-pressed="true"]{font-weight:700}
+.search{display:flex;align-items:center;gap:8px;border-bottom:1px solid transparent;flex:none}
+.search:focus-within{border-color:var(--ink)}
+.search input{border:0;background:none;font:inherit;color:inherit;width:150px;padding:8px 0;outline:none;text-align:right}
+.search input::placeholder{color:var(--ink);opacity:1}
+.search input:focus{text-align:left}
+.search svg{flex:none}
+
+/* bandeau d'accueil */
+.hero{background:var(--band);position:relative;overflow:hidden}
+.hero .wrap{position:relative;min-height:340px;display:grid;place-items:center;padding-block:56px}
+.hero-txt{text-align:center;max-width:800px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,3.6vw,38px);font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+.hero p{margin-top:16px;font-size:17px;max-width:62ch;margin-inline:auto}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.hero-ph{position:absolute;width:194px;aspect-ratio:1/.92;overflow:hidden;background:var(--photo)}
+.hero-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-ph.a{left:16px;bottom:0;border-radius:18px 18px 0 0}
+.hero-ph.b{right:140px;top:0;border-radius:0 0 18px 18px}
+.hero-ph.c{right:-60px;bottom:0;border-radius:18px 18px 0 0}
+
+/* grand titre de section */
+section{padding-block:56px}
+.big{text-align:center;max-width:920px;margin:0 auto 36px}
+.eyebrow{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow b{margin-inline:8px;font-weight:600}
+.big h2{font-size:clamp(34px,6vw,68px);font-weight:400;letter-spacing:-.035em;margin-top:14px}
+.big.sm h2{font-size:clamp(30px,4.6vw,50px)}
+.big p{color:var(--muted);font-size:clamp(17px,2vw,22px);margin-top:20px;line-height:1.45}
+
+/* bannière dégradée */
+.banner{border-radius:0;background:linear-gradient(100deg,#0A5B8C 0%,#2F9FE0 28%,#A8E0FB 52%,#2F9FE0 76%,#0A5B8C 100%);padding:48px 16px 0;display:flex;justify-content:center;overflow:hidden}
+.window{width:min(760px,100%);background:#0B0F12;border-radius:22px 22px 0 0;padding:14px 14px 0;box-shadow:0 30px 60px -20px rgba(4,32,47,.6)}
+.window div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:12px 12px 0 0;overflow:hidden}
+.window img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--photo)}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.step-c{border-top:1px solid var(--ink);padding-top:16px}
+.step-c i{font-style:normal;font-size:14px;color:var(--muted)}
+.step-c b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px}
+.step-c small{color:var(--muted);font-size:15px}
+
+/* grille produits */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -18px rgba(0,0,0,.3)}
+.card .ph{aspect-ratio:1/1;background:var(--photo);position:relative;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.card:hover .ph img{transform:scale(1.03)}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:#0B0B0B;border-radius:999px;font-size:12px;font-weight:700;padding:5px 11px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.model{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.spec{background:var(--band);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.gauge{display:grid;gap:4px}
+.gauge .bar{height:6px;border-radius:3px;background:var(--band);overflow:hidden}
+.gauge .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--deep));border-radius:3px}
+.gauge small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.ideal{font-size:14px;color:var(--muted)}
+.ideal b{color:var(--ink)}
+.confirm{font-size:12px;color:var(--warn)}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price{font-weight:600;font-size:14px}
+.add[aria-pressed="true"]{background:var(--ok);color:#fff}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.empty{color:var(--muted);font-size:15px}
+
+/* pourquoi */
+.alt{background:var(--band)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.why div{background:var(--band);border-radius:var(--r);padding:22px}
+.why b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+.why p{color:var(--muted);font-size:15px}
+
+/* calculateur */
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.q{display:grid;gap:8px;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.app-head,.app{display:grid;grid-template-columns:1fr 78px 96px 58px 58px;gap:8px;align-items:center}
+.app-head{font-size:12px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.app{padding-block:8px;border-bottom:1px solid var(--line)}
+.app .nm{min-width:0}
+.app .nm b{display:block;font-size:14px;font-weight:600}
+.app .nm small{color:var(--muted);font-size:12px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:36px}
+.step button{width:30px;height:100%;border:0;background:var(--band);cursor:pointer;font-weight:700}
+.step output{flex:1;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.app input{width:100%;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
+.app input:disabled{opacity:.5}
+.del{background:none;border:0;color:var(--warn);cursor:pointer;font-size:12px;font-weight:600;padding:0}
+.addbox{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.addgrid input{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--bg);color:inherit;font:inherit;min-width:0}
+.addgrid input:first-child{grid-column:1/-1}
+.res{position:sticky;top:130px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--band);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{font-size:22px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.reco{margin-top:14px;display:grid;gap:10px}
+.reco .item{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}
+.reco img{width:64px;height:64px;object-fit:cover;background:var(--photo);border-radius:8px}
+.reco .item b{display:block;font-size:14px}
+.reco .item small{color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-bottom:4px}
+.pill.best{background:var(--ok);color:#fff}
+.pill.alt2{background:var(--surface-2);color:var(--deep)}
+.alert{font-size:13px;border-left:3px solid var(--warn);padding:6px 10px;background:var(--band);border-radius:6px;margin-top:10px}
+
+/* appel final */
+.final{background:#000;color:#fff;text-align:center}
+.final h2{font-size:clamp(30px,5vw,56px);font-weight:400;letter-spacing:-.035em}
+.final p{color:#B8B8B8;margin:16px auto 28px;max-width:56ch;font-size:18px}
+.final .btn-dark{background:#fff;color:#000}
+
+/* tiroir de demande */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(430px,100%);background:var(--surface);z-index:41;display:flex;flex-direction:column;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 18px;gap:12px;overflow-y:auto}
+.drawer h2{font-size:24px;font-weight:500;letter-spacing:-.02em}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-block:8px}
+.line button{border:0;background:none;color:var(--warn);cursor:pointer;font-weight:600}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;font-weight:600}
+.field input,.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:inherit;font:inherit}
+.num{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--band);border-radius:10px;padding:10px;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+footer{border-top:1px solid var(--line);padding-block:28px 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:grid;gap:8px}
+footer b{color:var(--ink)}
+
+@media (max-width:1240px){.badge{display:none}.top .wrap{gap:20px}.mainnav{gap:20px}}
+@media (max-width:1100px){.hero-ph.b{right:16px}.hero-ph.c{display:none}}
+@media (max-width:900px){
+  .mainnav{display:none}.brand{margin-right:auto}
+  .hero-ph{display:none}.hero .wrap{min-height:0;padding-block:44px}
+  .calc{grid-template-columns:1fr}.res{position:static}
+  .steps{grid-template-columns:1fr}
+  section{padding-block:40px}
+}
+@media (max-width:560px){
+  .top .wrap{gap:12px}.brand{font-size:18px}
+  .top .btn-dark{display:none}
+  .search input{width:96px}
+  .app-head,.app{grid-template-columns:1fr 56px 84px 40px 40px;gap:5px}
+  .app .nm b{font-size:13px}.step button{width:24px}
+  .hero .cta .btn{width:100%}
+  .window div{grid-template-columns:repeat(2,1fr)}.window img:last-child{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Authentique Solaire, accueil"><i aria-hidden="true"></i><div>Authentique <span>Solaire</span></div></a>
+    <nav class="mainnav" aria-label="Navigation principale">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#calcul">Calculateur</a>
+      <a href="#pourquoi">Pourquoi le lithium</a>
+      <a href="#commander">Commander</a>
+    </nav>
+    <span class="badge">Kinshasa · RDC</span>
+    <button class="linkbtn" id="openCart" type="button">Ma demande <span class="n" id="cartN">0</span></button>
+    <button class="btn btn-dark" id="openCart2" type="button">Demander un devis</button>
+  </div>
+</header>
+
+<div class="sub">
+  <div class="wrap">
+    <div class="cats" role="group" aria-label="Filtrer le catalogue" id="filters"></div>
+    <label class="search">
+      <input id="search" type="search" placeholder="Rechercher" aria-label="Rechercher un produit" autocomplete="off">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </label>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-ph a"><img src="img/p-athena-b.jpg" alt="Batterie Athena B 15 kWh"></div>
+      <div class="hero-ph b"><img src="img/p-ares-5.jpg" alt="Système tout-en-un ARES"></div>
+      <div class="hero-ph c"><img src="img/p-scap-a.jpg" alt="Système empilable SCAP-A"></div>
+      <div class="hero-txt">
+        <h1>Des batteries lithium pour mieux vivre les délestages</h1>
+        <p>Batteries LiFePO4 et systèmes tout-en-un SUNC, de 2,5 à 15 kWh, à Kinshasa. Demandez votre devis sur WhatsApp.</p>
+        <div class="cta">
+          <a class="btn btn-dark" href="#calcul">Quelle batterie me faut-il ?</a>
+          <a class="btn btn-line" href="#catalogue"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Voir le catalogue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="catalogue">
+    <div class="wrap">
+      <div class="big">
+        <div class="eyebrow">Catalogue<b>•</b>Batteries LiFePO4</div>
+        <h2>Les <span id="count">11</span> batteries lithium de notre catalogue</h2>
+        <p>Marque SUNC, de 12 V à 48 V, jusqu'à 8 000 cycles annoncés. Prix et disponibilité confirmés sur WhatsApp.</p>
+      </div>
+    </div>
+    <div class="banner" aria-hidden="true">
+      <div class="window"><div>
+        <img src="img/p-ares-5.jpg" alt=""><img src="img/p-athena-b.jpg" alt=""><img src="img/p-scap-a.jpg" alt="">
+      </div></div>
+    </div>
+    <div class="wrap" style="margin-top:40px">
+      <div class="grid" id="grid"></div>
+      <p class="note">Choisissez une batterie de la même tension que votre onduleur (12, 24 ou 48 V). En cas de doute, demandez-nous sur WhatsApp.</p>
+    </div>
+  </section>
+
+  <section id="calcul" class="alt">
+    <div class="wrap">
+      <div class="big sm">
+        <div class="eyebrow">Calculateur<b>•</b>Estimation en ligne</div>
+        <h2>Quelle batterie me faut-il ?</h2>
+        <p>Indiquez vos appareils. On calcule l'énergie nécessaire la nuit et on vous propose un modèle du catalogue.</p>
+      </div>
+      <div class="calc">
+        <div class="panel">
+          <div class="q">
+            <span id="invLbl" style="font-weight:600">Avez-vous déjà un onduleur ?</span>
+            <div class="seg" id="invSeg" role="group" aria-labelledby="invLbl">
+              <button type="button" data-v="none" aria-pressed="true">Non, il me faut tout</button>
+              <button type="button" data-v="48">Oui, 48 V</button>
+              <button type="button" data-v="24">Oui, 24 V</button>
+              <button type="button" data-v="12">Oui, 12 V</button>
+            </div>
+          </div>
+          <div class="app-head"><span>Appareil</span><span>Watts</span><span>Nombre</span><span>h jour</span><span>h nuit</span></div>
+          <div id="apps"></div>
+          <div style="margin-top:12px"><button class="btn btn-line btn-sm" id="toggleAll" type="button">Voir tous les appareils</button></div>
+          <div class="addbox">
+            <b>Ajouter un autre appareil</b>
+            <div class="addgrid">
+              <input id="cName" placeholder="Nom (ex. Congélateur 200 L)" aria-label="Nom de l'appareil">
+              <input id="cW" type="number" min="1" placeholder="Puissance (W)" aria-label="Puissance en watts">
+              <input id="cD" type="number" min="0" max="12" step="0.5" placeholder="h de jour" aria-label="Heures de jour">
+              <input id="cN" type="number" min="0" max="14" step="0.5" placeholder="h de nuit" aria-label="Heures de nuit">
+            </div>
+            <button class="btn btn-dark btn-sm" id="cAdd" type="button" style="justify-self:start">Ajouter à la liste</button>
+            <p class="note" id="cErr" style="margin-top:0"></p>
+          </div>
+          <p class="note">Puissances typiques : modifiez les watts (W) si votre appareil est différent, en lisant sa plaque. « Nuit » = quand il n'y a pas de soleil.</p>
+        </div>
+        <div class="panel res" aria-live="polite">
+          <div class="kpis">
+            <div class="kpi"><small>Énergie par jour</small><b id="kDay">0 kWh</b></div>
+            <div class="kpi"><small>Énergie la nuit</small><b id="kNight">0 kWh</b></div>
+            <div class="kpi"><small>Si tout marche ensemble</small><b id="kPeak">0 W</b></div>
+            <div class="kpi"><small>Batterie conseillée</small><b id="kBatt">0 kWh</b></div>
+          </div>
+          <div id="alerts"></div>
+          <div class="reco" id="reco"></div>
+          <p class="note" id="pvNote"></p>
+          <p class="note">Estimation : on n'utilise que 80 % de la batterie, l'onduleur perd environ 7 % et consomme lui-même environ 50 W. Production solaire à Kinshasa d'après PVGIS (Commission européenne), mois le plus faible. À confirmer par une visite technique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pourquoi">
+    <div class="wrap">
+      <div class="big sm">
+        <div class="eyebrow">Guide<b>•</b>Technologie</div>
+        <h2>Pourquoi le lithium LiFePO4 ?</h2>
+      </div>
+      <div class="why">
+        <div><b>Elle dure longtemps</b><p>6 000 cycles et plus, 8 000 et plus pour l'Athena B (chiffres du fabricant, selon le modèle).</p></div>
+        <div style="background:var(--band)"><b>Pas d'eau à ajouter</b><p>Contrairement à une batterie plomb ouverte, rien à remplir.</p></div>
+        <div style="background:var(--band)"><b>Protégée par un BMS</b><p>Une carte électronique surveille la batterie. Certains modèles ont un écran.</p></div>
+        <div style="background:var(--band)"><b>Tout-en-un possible</b><p>L'ARES et la SCAP-A intègrent l'onduleur : un seul appareil à installer.</p></div>
+      </div>
+      <div class="steps" id="commander">
+        <div class="step-c"><i>Étape 1</i><b>Choisissez</b><small>Parcourez le catalogue ou lancez le calculateur.</small></div>
+        <div class="step-c"><i>Étape 2</i><b>Calculez</b><small>Indiquez vos appareils : on vous conseille une batterie.</small></div>
+        <div class="step-c"><i>Étape 3</i><b>Demandez</b><small>Envoyez votre demande sur WhatsApp, on vous rappelle. Notre équipe installe chez vous.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Demandez votre devis dès aujourd'hui</h2>
+      <p>Ajoutez vos produits, joignez votre calcul et envoyez le tout sur WhatsApp en un clic.</p>
+      <button class="btn btn-dark" id="openCart3" type="button">Préparer ma demande</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Authentique Solaire</b> · par Authentique Service · Kinshasa, RDC</p>
+    <p>WhatsApp : <b id="waText">+243 992 982 367</b> <button class="btn btn-ghost btn-sm" type="button" id="copyNum">Copier</button></p>
+    <p>Les prix et la disponibilité sont confirmés sur WhatsApp. Le dimensionnement en ligne est une estimation, à confirmer par une visite technique. Produits de marque SUNC, distribués à Kinshasa par Authentique Solaire.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Ma demande de devis">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Ma demande de devis</h2><button class="btn btn-ghost btn-sm" type="button" id="closeCart">Fermer</button></div>
+  <div id="cartLines"></div>
+  <div class="field"><label for="fName">Votre nom</label><input id="fName" autocomplete="name"></div>
+  <div class="field"><label for="fCommune">Commune / quartier</label><input id="fCommune" placeholder="ex. Limete, Gombe, Ngaliema"></div>
+  <div class="field"><label for="fMsg">Précisions (facultatif)</label><textarea id="fMsg" rows="3" placeholder="ex. délestage 8 h par jour, j'ai déjà des panneaux"></textarea></div>
+  <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="fCalc" checked> Joindre mon calcul de consommation</label>
+  <a class="btn btn-wa" id="sendWa" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+  <p class="note" style="margin-top:0">Le bouton ouvre WhatsApp avec votre message prêt. Si rien ne s'ouvre, copiez le message et envoyez-le au numéro ci-dessous.</p>
+  <div class="num"><span>+243 992 982 367</span><button class="btn btn-ghost btn-sm" type="button" id="copyMsg">Copier le message</button></div>
+</aside>
+
+<script>
+const WA = "243992982367";
+const MAXWH = 15360;
+
+/* Catalogue — source: equipe/entrees/produits/catalogue-v1.md (images fabricant) */
+const PRODUCTS = [
+  {id:"ares-24-100", cat:"aio", name:"ARES tout-en-un 2,5 kWh", model:"ARES 25,6 V · 100 Ah", v:25.6, ah:100, wh:2560,
+   specs:["Onduleur intégré","LiFePO4 24 V · 100 Ah","2,56 kWh","Roulettes"], ideal:"petite maison sans onduleur : éclairage, TV, ventilateurs", img:"p-ares-5.jpg",
+   confirm:["Puissance de l'onduleur à confirmer"]},
+  {id:"ares-24-200", cat:"aio", name:"ARES tout-en-un 5 kWh", model:"ARES 25,6 V · 200 Ah", v:25.6, ah:200, wh:5120, invW:5000,
+   specs:["Onduleur 5 kW intégré","LiFePO4 24 V · 200 Ah","5,12 kWh","Panneaux 120–500 V","Roulettes"], ideal:"maison ou boutique sans onduleur : éclairage, TV, frigo, ventilateurs", img:"p-ares-5.jpg",
+   confirm:["La pleine puissance de 5 kW ne tient pas longtemps sur batterie : à confirmer"]},
+  {id:"ares-48-100", cat:"aio", name:"ARES tout-en-un 5 kWh (48 V)", model:"ARES 51,2 V · 100 Ah", v:51.2, ah:100, wh:5120,
+   specs:["Onduleur intégré","LiFePO4 48 V · 100 Ah","5,12 kWh","Roulettes"], ideal:"maison sans onduleur, avec de gros appareils de jour", img:"p-ares-5.jpg",
+   confirm:["Puissance de l'onduleur à confirmer"]},
+  {id:"ares-48-200", cat:"aio", name:"ARES tout-en-un 10 kWh", model:"ARES 51,2 V · 200 Ah", v:51.2, ah:200, wh:10240,
+   specs:["Onduleur intégré","LiFePO4 48 V · 200 Ah","10,24 kWh","Roulettes"], ideal:"grande maison ou commerce sans onduleur", img:"p-ares-5.jpg",
+   confirm:["Puissance de l'onduleur à confirmer"]},
+  {id:"scap-a", cat:"aio", name:"SCAP-A tout-en-un empilable", model:"SCAP-A-51.2-300", v:51.2, ah:300, wh:15360, invW:5000,
+   specs:["Onduleur intégré 230 V","LiFePO4 48 V","3 modules × 5,12 kWh","15,36 kWh","Panneaux 120–500 V"], ideal:"grande maison ou commerce : système complet 48 V (extension par modules à confirmer)", img:"p-scap-a.jpg",
+   confirm:["Puissance de l'onduleur (5 ou 6,2 kW) à confirmer"]},
+  {id:"athena-a", cat:"48", name:"Athena A 10 kWh", model:"SCAE-A-51.2-200", v:51.2, ah:200, wh:10240, imax:100,
+   specs:["LiFePO4 48 V · 200 Ah","10,24 kWh","CAN / RS485","Écran"], ideal:"maison confort ou petit bureau avec un onduleur 48 V", img:"p-athena-a.jpg",
+   confirm:["BMS 100 A ou 200 A selon la version : à confirmer"]},
+  {id:"athena-b", cat:"48", name:"Athena B 15 kWh", model:"SCAE-B-51.2-300", v:51.2, ah:300, wh:15360, imax:200,
+   specs:["LiFePO4 48 V · 300 Ah","15,36 kWh","≥ 8 000 cycles","CAN / RS485","Roulettes"], ideal:"grande maison, commerce ou PME avec un onduleur 48 V", img:"p-athena-b.jpg", confirm:[]},
+  {id:"sclfp-25-200", cat:"1224", name:"LiFePO4 24 V 200 Ah", model:"SCLFP-25.6V-200", v:25.6, ah:200, wh:5120,
+   specs:["25,6 V · 200 Ah","5,12 kWh","BMS intégré","6 000+ cycles (étiquette)"], ideal:"maison ou boutique avec un onduleur 24 V", img:"p-sclfp-25-200.jpg", imax:100, confirm:["Nombre de cycles à confirmer sur la fiche"]},
+  {id:"sclfp-25-100", cat:"1224", name:"LiFePO4 24 V 100 Ah", model:"SCLFP-25.6V-100", v:25.6, ah:100, wh:2560, imax:100,
+   specs:["25,6 V · 100 Ah","2,56 kWh","BMS intégré","6 000+ cycles (étiquette)"], ideal:"petit système 24 V : éclairage, TV, box internet", img:"p-sclfp-25-100.jpg", confirm:["Nombre de cycles à confirmer sur la fiche"]},
+  {id:"sclfp-12-300", cat:"1224", name:"LiFePO4 12 V 300 Ah", model:"SCLFP-12.8V-300", v:12.8, ah:300, wh:3840, imax:200,
+   specs:["12,8 V · 300 Ah","3,84 kWh","BMS intégré","6 000+ cycles (étiquette)"], ideal:"petit système 12 V : éclairage, TV, ventilateur", img:"p-sclfp-12-300.jpg", confirm:["Nombre de cycles à confirmer sur la fiche"]},
+  {id:"sclfp-12-200", cat:"1224", name:"LiFePO4 12 V 200 Ah", model:"SCLFP-12.8V-200", v:12.8, ah:200, wh:2560, imax:100,
+   specs:["12,8 V · 200 Ah","2,56 kWh","BMS intégré","6 000+ cycles (étiquette)"], ideal:"petit système 12 V : éclairage, TV, téléphones", img:"p-sclfp-12-200.jpg", confirm:["Nombre de cycles à confirmer sur la fiche"]}
+];
+const CATS = [["all","Tous les produits"],["aio","Tout-en-un (avec onduleur)"],["48","Batteries 48 V"],["1224","Batteries 12 / 24 V"]];
+
+/* Appareils — puissances typiques reprises du rapport de dimensionnement validé (equipe/05-clients) */
+let APPS = [
+  {id:"led", name:"Ampoule LED", w:9, d:0, n:6, q:8},
+  {id:"tv", name:"Télévision LED", w:80, d:2, n:4, q:1},
+  {id:"tv90", name:"Télévision LED 90 pouces", w:65, d:2, n:4, q:0},
+  {id:"box", name:"Décodeur, box, téléphones", w:12, d:12, n:12, q:1},
+  {id:"fan", name:"Ventilateur", w:60, d:4, n:6, q:2},
+  {id:"fridge", name:"Réfrigérateur", w:150, kwh:1.0, q:1, fixed:true},
+  {id:"freezer", name:"Congélateur / frigo-congélateur", w:150, kwh:1.5, q:0, fixed:true},
+  {id:"laptop", name:"Ordinateur portable", w:65, d:6, n:2, q:0},
+  {id:"pc", name:"Ordinateur fixe + écran", w:200, d:6, n:0, q:0},
+  {id:"pump", name:"Pompe à eau 1 CV", w:750, d:1, n:0, q:0, dayOnly:true},
+  {id:"iron", name:"Fer à repasser", w:1000, d:0.5, n:0, q:0, dayOnly:true},
+  {id:"ac", name:"Climatiseur inverter 1 CV", w:900, d:4, n:0, q:0, heavy:true},
+  {id:"wifi", name:"Routeur Wi-Fi / modem", w:10, d:12, n:12, q:0},
+  {id:"washer", name:"Machine à laver", w:500, d:1, n:0, q:0, dayOnly:true},
+  {id:"printer", name:"Imprimante", w:30, d:1, n:0, q:0, dayOnly:true},
+  {id:"mw", name:"Micro-ondes", w:1000, d:0.25, n:0, q:0, dayOnly:true},
+  {id:"kettle", name:"Bouilloire électrique", w:1500, d:0.25, n:0, q:0, dayOnly:true}
+];
+const DOD = 0.8, INV_EFF = 0.93, PSH_LOW = 12.6/3.72; // kWh/kWc/jour, décembre, PVGIS 3,72 kWc Kinshasa
+const INV_SELF = 50, NIGHT_H = 12, BATT_EFF = 0.9;     // consommation propre de l'onduleur (hypothèse du rapport 05), heures sans soleil, pertes de charge
+
+const $ = s => document.querySelector(s);
+const fmt = (x,d=1) => x.toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:0});
+const kwh = wh => fmt(wh/1000, 2) + " kWh";
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+let state = {filter:"all", query:"", inv:"none", cart:[], apps:{}, showAll:false};
+let saved = null; try { saved = JSON.parse(localStorage.getItem("as-boutique")||"null"); } catch(e){}
+if (saved && Array.isArray(saved.custom)) saved.custom.forEach(a => { if (a && a.id && a.name && isFinite(a.w) && !APPS.some(x=>x.id===a.id)) APPS.push({...a, custom:true}); });
+APPS.forEach(a => state.apps[a.id] = {q:a.q ?? 0, d:a.d ?? 0, n:a.n ?? 0, w:a.w});
+if (saved && saved.apps) { state.cart = (saved.cart||[]).filter(id=>PRODUCTS.some(p=>p.id===id)); for (const k in saved.apps) if (state.apps[k]) Object.assign(state.apps[k], saved.apps[k]); state.inv = ["none","48","24","12"].includes(saved.inv) ? saved.inv : "none"; }
+function save(){ try{ localStorage.setItem("as-boutique", JSON.stringify({cart:state.cart, apps:state.apps, inv:state.inv, custom:APPS.filter(a=>a.custom).map(({id,name,w})=>({id,name,w}))})); }catch(e){} }
+
+/* ---------- catalogue ---------- */
+function renderFilters(){
+  $("#filters").innerHTML = CATS.map(([k,l]) => `<button class="cat" type="button" data-f="${k}" aria-pressed="${state.filter===k}">${l}</button>`).join("");
+}
+function card(p){
+  const inCart = state.cart.includes(p.id);
+  const pct = Math.max(6, Math.round(p.wh/MAXWH*100));
+  const tag = p.cat==="aio" ? "Onduleur inclus" : (p.v ? (p.v>40?"48 V":p.v>20?"24 V":"12 V") : "");
+  return `<article class="card">
+    <div class="ph"><img loading="lazy" src="img/${p.img}" alt="${p.name}">${tag?`<span class="tag">${tag}</span>`:""}</div>
+    <div class="body">
+      <div><h3>${p.name}</h3><div class="model">${p.model}</div></div>
+      <div class="specs">${p.specs.map(s=>`<span class="spec">${s}</span>`).join("")}</div>
+      <div class="gauge"><div class="bar"><i style="width:${pct}%"></i></div><small>${kwh(p.wh)} stockés</small></div>
+      <p class="ideal"><b>Idéal pour :</b> ${p.ideal}</p>
+      ${p.confirm.map(c=>`<p class="confirm">${c}</p>`).join("")}
+      <div class="foot"><span class="price">Prix sur demande</span>
+        <button class="btn btn-sm ${inCart?"":"btn-dark"} add" type="button" data-add="${p.id}" aria-pressed="${inCart}">${inCart?"Ajouté ✓":"Ajouter"}</button></div>
+    </div></article>`;
+}
+function renderGrid(){
+  const q = norm(state.query.trim());
+  const list = PRODUCTS.filter(p => (state.filter==="all" || p.cat===state.filter) &&
+    (!q || norm([p.name,p.model,p.ideal,...p.specs].join(" ")).includes(q)));
+  $("#grid").innerHTML = list.length ? list.map(card).join("")
+    : `<p class="empty">Aucun produit ne correspond. Essayez un autre mot, ou demandez-nous sur WhatsApp.</p>`;
+}
+$("#filters").addEventListener("click", e => { const b=e.target.closest("[data-f]"); if(!b) return; state.filter=b.dataset.f; renderFilters(); renderGrid();
+  $("#grid").scrollIntoView({block:"start"}); });
+$("#search").addEventListener("input", e => { state.query=e.target.value; renderGrid(); });
+$("#search").addEventListener("keydown", e => { if(e.key==="Enter") $("#grid").scrollIntoView({block:"start"}); });
+document.addEventListener("click", e => { const b=e.target.closest("[data-add]"); if(!b) return; toggleCart(b.dataset.add); });
+function toggleCart(id){ const i=state.cart.indexOf(id); if(i<0) state.cart.push(id); else state.cart.splice(i,1); save(); renderGrid(); renderCart(); compute(); }
+
+/* ---------- calculateur ---------- */
+function renderApps(){
+  const shown = APPS.filter(a => state.showAll || state.apps[a.id].q>0);
+  $("#apps").innerHTML = shown.map(a => { const s=state.apps[a.id];
+    return `<div class="app" data-app="${a.id}">
+      <div class="nm"><b>${a.name}</b><small>${a.fixed?`environ ${fmt(a.kwh)} kWh/jour`:"de jour et de nuit"}${a.dayOnly?" · de jour seulement":""}${a.custom?` · <button class="del" type="button" data-del="${a.id}">Supprimer</button>`:""}</small></div>
+      <input type="number" min="0" max="5000" step="1" value="${s.w}" aria-label="Puissance en watts, ${a.name}" data-w>
+      <div class="step"><button type="button" data-dq="-1" aria-label="Moins">−</button><output>${s.q}</output><button type="button" data-dq="1" aria-label="Plus">+</button></div>
+      ${a.fixed ? `<input value="24 h" disabled aria-label="Fonctionne jour et nuit"><input value="24 h" disabled aria-label="Fonctionne jour et nuit">`
+        : `<input id="d-${a.id}" type="number" min="0" max="12" step="0.5" value="${s.d}" aria-label="Heures de jour, ${a.name}" data-h="d">
+           <input id="n-${a.id}" type="number" min="0" max="14" step="0.5" value="${s.n}" aria-label="Heures de nuit, ${a.name}" data-h="n" ${a.dayOnly?"disabled":""}>`}
+    </div>`; }).join("") || `<p class="empty">Aucun appareil choisi. Cliquez sur « Voir tous les appareils » ou ajoutez-en un ci-dessous.</p>`;
+  const hiddenN = APPS.length - shown.length;
+  $("#toggleAll").textContent = state.showAll ? "Masquer les appareils non utilisés" : `Voir tous les appareils (${hiddenN} de plus)`;
+}
+$("#apps").addEventListener("click", e => {
+  const del=e.target.closest("[data-del]");
+  if(del){ const id=del.dataset.del; APPS=APPS.filter(a=>a.id!==id); delete state.apps[id]; save(); renderApps(); compute(); return; }
+  const b=e.target.closest("[data-dq]"); if(!b) return; const id=b.closest("[data-app]").dataset.app;
+  const s=state.apps[id]; s.q=Math.max(0,Math.min(50,s.q+Number(b.dataset.dq))); save(); renderApps(); compute(); });
+$("#apps").addEventListener("input", e => { const i=e.target.closest("[data-h]");
+  if(!i){ const w=e.target.closest("[data-w]"); if(w){ const id=w.closest("[data-app]").dataset.app; let v=parseFloat(w.value); if(!isFinite(v)||v<0) v=0; state.apps[id].w=Math.min(v,5000); save(); compute(); } return; }
+  const id=i.closest("[data-app]").dataset.app;
+  const s=state.apps[id], k=i.dataset.h, other=k==="d"?s.n:s.d;
+  let raw=parseFloat(i.value); if(!isFinite(raw)||raw<0) raw=0; const v=Math.min(raw, k==="d"?12:14, 24-other);
+  s[k]=v; if(v<raw) i.value=v; save(); compute(); });
+$("#toggleAll").addEventListener("click", () => { state.showAll=!state.showAll; renderApps(); });
+$("#cAdd").addEventListener("click", () => {
+  const name=$("#cName").value.trim(), w=parseFloat($("#cW").value), d=parseFloat($("#cD").value)||0, n=parseFloat($("#cN").value)||0;
+  const err=$("#cErr");
+  if(!name){ err.textContent="Donnez un nom à l'appareil."; return; }
+  if(!isFinite(w)||w<=0){ err.textContent="Indiquez la puissance en watts (lisez la plaque de l'appareil)."; return; }
+  if(d+n>24){ err.textContent="Heures de jour + heures de nuit ne peuvent pas dépasser 24 h."; return; }
+  const id="c"+Date.now();
+  APPS.push({id, name, w:Math.min(w,5000), d:Math.min(d,12), n:Math.min(n,14), q:1, custom:true});
+  state.apps[id]={q:1, d:Math.min(d,12), n:Math.min(n,14), w:Math.min(w,5000)};
+  ["#cName","#cW","#cD","#cN"].forEach(s=>$(s).value=""); err.textContent="";
+  save(); renderApps(); compute();
+});
+$("#invSeg").addEventListener("click", e => { const b=e.target.closest("[data-v]"); if(!b) return; state.inv=b.dataset.v; renderSeg(); save(); compute(); });
+function renderSeg(){ document.querySelectorAll("#invSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===state.inv)); }
+
+function usage(){
+  let day=0, night=0, peak=0, acNight=false, any=false;
+  APPS.forEach(a => { const s=state.apps[a.id]; if(!s.q) return;
+    const w=Number(s.w)||0; peak += w*s.q;
+    if(a.fixed){ day += a.kwh*1000*s.q/2; night += a.kwh*1000*s.q/2; any=true; return; }
+    day += w*s.q*s.d;
+    if(!a.dayOnly){ night += w*s.q*s.n; if(a.heavy && s.n>0) acNight=true; }
+    if(s.d||s.n) any=true;
+  });
+  if(any){ day += INV_SELF*(24-NIGHT_H); night += INV_SELF*NIGHT_H; }
+  const pump = (state.apps.pump?.q||0)>0;
+  return {day, night, total:day+night, peak, acNight, pump};
+}
+function recommend(u, needWh){
+  const out=[]; const inv=state.inv;
+  if(inv==="none"){
+    const aio = PRODUCTS.filter(p=>p.cat==="aio").sort((a,b)=>a.wh-b.wh);
+    const fit = aio.filter(p=>p.wh>=needWh);
+    fit.slice(0,2).forEach((p,i)=>out.push({p, n:1, best:i===0, extra:p.confirm.length?"caractéristiques à confirmer":""}));
+    if(!fit.length) out.push({p:PRODUCTS.find(p=>p.id==="athena-b"), n:Math.max(1,Math.ceil(needWh/15360)), best:true, extra:"+ un onduleur 48 V adapté (nous consulter)"});
+  } else {
+    const volt = {"48":51.2,"24":25.6,"12":12.8}[inv];
+    const list = PRODUCTS.filter(p=>p.v===volt && p.cat!=="aio");
+    const opts = list.map(p=>({p, n:Math.max(1,Math.ceil(needWh/p.wh))})).map(o=>({...o, over:o.n*o.p.wh-needWh}))
+      .sort((a,b)=> (a.n - b.n) || (a.over - b.over));
+    opts.slice(0,2).forEach((o,i)=>out.push({...o, best:i===0, extra:o.n>1?"branchement en parallèle à confirmer par le technicien":""}));
+  }
+  return out;
+}
+function compute(){
+  const u=usage(); const needWh = u.night/(DOD*INV_EFF);
+  $("#kDay").textContent = kwh(u.total); $("#kNight").textContent = kwh(u.night);
+  $("#kPeak").textContent = fmt(u.peak,0)+" W"; $("#kBatt").textContent = kwh(needWh);
+  const al=[];
+  if(u.acNight) al.push("Un climatiseur la nuit demande une très grosse batterie. Nous conseillons de l'utiliser de jour, sur le soleil.");
+  if(state.inv==="12" && needWh>7680) al.push("Conseil de l'équipe : au-delà d'environ 7,7 kWh, un système 12 V devient peu pratique. Un onduleur 24 V ou 48 V est préférable.");
+  if(state.inv==="none" && u.peak>5000) al.push("Si tous vos appareils marchent en même temps, il faut plus de 5 kW : évitez d'allumer pompe, fer et climatiseur ensemble.");
+  if(u.pump) al.push("Une pompe demande 2 à 5 kW au démarrage : faites-la tourner de jour, seule, sans autre gros appareil.");
+  const rec = u.night>0 ? recommend(u, needWh) : [];
+  const best = rec.find(r=>r.best);
+  if(best && best.p.imax && state.inv!=="none"){ const maxW = best.n*best.p.v*best.p.imax;
+    if(u.peak>maxW) al.push(`Si tout marche en même temps (${fmt(u.peak,0)} W), la batterie conseillée ne peut fournir qu'environ ${fmt(maxW,0)} W. Étalez l'utilisation des gros appareils ou prenez une batterie plus puissante.`); }
+  $("#alerts").innerHTML = al.map(a=>`<p class="alert">${a}</p>`).join("");
+  $("#reco").innerHTML = rec.length ? rec.map(r=>`<div class="item"><img src="img/${r.p.img}" alt="">
+      <div><span class="pill ${r.best?"best":"alt2"}">${r.best?"Conseillé":"Autre choix"}</span>
+      <b>${r.n>1?r.n+" × ":""}${r.p.name}</b><small>${kwh(r.p.wh*r.n)} au total · ${kwh(r.p.wh*r.n*DOD)} utilisables${r.extra?" · "+r.extra:""}</small>
+      <div style="margin-top:6px"><button class="btn btn-sm ${state.cart.includes(r.p.id)?"":"btn-dark"} add" type="button" data-add="${r.p.id}" aria-pressed="${state.cart.includes(r.p.id)}">${state.cart.includes(r.p.id)?"Ajouté ✓":"Ajouter à ma demande"}</button></div></div></div>`).join("")
+    : `<p class="empty">Ajoutez au moins un appareil utilisé la nuit pour voir une proposition.</p>`;
+  const kwc = (u.day + u.night/BATT_EFF)/1000/PSH_LOW;
+  $("#pvNote").innerHTML = u.total>0 ? `Pour recharger la batterie et alimenter la journée, comptez environ <b>${fmt(kwc,1)} kWc</b> de panneaux (soit ${Math.max(1,Math.ceil(kwc*1000/620))} panneaux de 620 W), posés face nord, inclinés d'environ 10°, sans ombre.` : "";
+  window.__lastCalc = {u, needWh, rec, kwc};
+}
+
+/* ---------- demande WhatsApp ---------- */
+function message(){
+  const lines=["Bonjour Authentique Solaire,","Je souhaite un devis pour :"];
+  state.cart.forEach(id=>{ const p=PRODUCTS.find(x=>x.id===id); lines.push(`- ${p.name} (${p.model})`); });
+  if(!state.cart.length) lines.push("- (aucun produit choisi, merci de me conseiller)");
+  const c=window.__lastCalc;
+  if($("#fCalc").checked && c && c.u.total>0){
+    const b=(c.rec||[]).find(r=>r.best);
+    lines.push("", "Mon calcul (estimation en ligne) :", `- Énergie par jour : ${kwh(c.u.total)}`, `- Énergie la nuit : ${kwh(c.u.night)}`, `- Puissance si tout marche ensemble : ${fmt(c.u.peak,0)} W`, `- Batterie conseillée : ${kwh(c.needWh)}`+(b?` (${b.n>1?b.n+" × ":""}${b.p.name})`:""), `- Panneaux estimés : ${fmt(c.kwc,1)} kWc`, `- Onduleur actuel : ${state.inv==="none"?"aucun":state.inv+" V"}`);
+    const used=APPS.filter(a=>state.apps[a.id].q>0).map(a=>`${state.apps[a.id].q} × ${a.name}`); if(used.length) lines.push("- Appareils : "+used.join(", "));
+  }
+  const nm=$("#fName").value.trim(), cm=$("#fCommune").value.trim(), ms=$("#fMsg").value.trim();
+  lines.push("");
+  if(nm) lines.push("Nom : "+nm);
+  if(cm) lines.push("Commune : "+cm);
+  if(ms) lines.push("Précisions : "+ms);
+  lines.push("Merci.");
+  return lines.join("\n");
+}
+function renderCart(){
+  state.cart = state.cart.filter(id=>PRODUCTS.some(p=>p.id===id));
+  $("#cartN").textContent = state.cart.length;
+  $("#cartLines").innerHTML = state.cart.length ? state.cart.map(id=>{const p=PRODUCTS.find(x=>x.id===id);
+    return `<div class="line"><span><b>${p.name}</b><br><small class="model">${p.model}</small></span><button type="button" data-add="${p.id}">Retirer</button></div>`;}).join("")
+    : `<p class="empty">Aucun produit pour l'instant. Vous pouvez quand même envoyer votre calcul : on vous conseillera.</p>`;
+  updateWa();
+}
+function updateWa(){ $("#sendWa").href = "https://wa.me/"+WA+"?text="+encodeURIComponent(message()); }
+["#fName","#fCommune","#fMsg"].forEach(s=>$(s).addEventListener("input", updateWa));
+$("#fCalc").addEventListener("change", updateWa);
+let opener = null;
+function openCart(o, from){ const was=!$("#drawer").hidden; $("#drawer").hidden=!o; $("#scrim").hidden=!o;
+  if(o){ opener = from || $("#openCart"); compute(); updateWa(); $("#closeCart").focus(); } else if(was && opener){ opener.focus(); } }
+["#openCart","#openCart2","#openCart3"].forEach(s=>$(s).addEventListener("click",e=>openCart(true, e.currentTarget)));
+$("#closeCart").addEventListener("click",()=>openCart(false));
+$("#scrim").addEventListener("click",()=>openCart(false));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") openCart(false); });
+async function copy(text, btn){ const old=btn.textContent; try{ await navigator.clipboard.writeText(text); btn.textContent="Copié ✓"; }catch(e){ btn.textContent="Sélectionnez et copiez"; } setTimeout(()=>btn.textContent=old,1800); }
+$("#copyMsg").addEventListener("click", e=>copy(message(), e.currentTarget));
+$("#copyNum").addEventListener("click", e=>copy("+243992982367", e.currentTarget));
+
+$("#count").textContent = PRODUCTS.length;
+renderFilters(); renderGrid(); renderApps(); renderSeg(); renderCart(); compute();
+</script>
+</body>
+</html>
